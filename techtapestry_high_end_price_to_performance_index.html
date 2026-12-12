@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechTapestry — Top High-End Hardware Ranked by Price-to-Performance</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07090e',
+            slateCard: '#0d111a',
+            slateBorder: '#1b2232',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #07090e;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.08), transparent 32%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.09), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.06), transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle glassmorphism */
+    .glass-panel {
+      background: rgba(13, 17, 26, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 23, 36, 0.88), rgba(10, 13, 21, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.38);
+      box-shadow: 0 14px 34px -10px rgba(6, 182, 212, 0.16);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="glass-panel border-cyan-500/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm text-slate-100">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-violet-500 to-amber-500 p-[1.5px] shadow-lg shadow-cyan-500/10">
+          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5 text-cyan-400"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+              TechTapestry
+            </h1>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Vercel / GitHub Ready
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Top 30 High-End Flagships • Ranked Strictly by Price-to-Performance</p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <button id="toggle-compare-drawer-btn" onclick="openCompareModal()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/30 transition">
+          <i data-lucide="columns-3" class="w-4 h-4"></i>
+          <span>Compare</span>
+          <span id="compare-count-badge" class="px-1.5 py-0.2 rounded-md bg-violet-500 text-white font-mono text-xs font-bold">0</span>
+        </button>
+
+        <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-lg shadow-cyan-500/20 transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Download index.html</span>
+          <span class="md:hidden">Export</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Controls Section -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Hero Intro Banner -->
+    <div class="glass-panel rounded-2xl p-5 sm:p-7 mb-7 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute right-24 -bottom-20 w-64 h-64 bg-violet-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono mb-3">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span>FLAGSHIP-ONLY TIER • VALUE INDEXED</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+            The High-End Hardware Tapestry
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Every category features strictly the <span class="text-cyan-400 font-semibold">Top 5 enthusiast & flagship devices</span>, ordered <span class="text-amber-400 font-semibold">#1 to #5 by Price-to-Performance ratio</span>—eliminating budget filler and overpriced diminishing returns.
+          </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold font-mono text-cyan-400">30</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Flagships</div>
+          </div>
+          <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold font-mono text-violet-400">6</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">Categories</div>
+          </div>
+          <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-extrabold font-mono text-amber-400">#1–#5</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mt-0.5">P2P Ranked</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter, Search & Sort Control Bar -->
+    <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-6">
+      <!-- Category Pills -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Search & Sort Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1 sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search specs, chips, OLED..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slateCard border border-white/10 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400/60 transition"
+          />
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="relative">
+          <select
+            id="sort-select"
+            onchange="handleSort(this.value)"
+            class="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2 rounded-xl bg-slateCard border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-cyan-400/60 cursor-pointer"
+          >
+            <option value="rank">Sort: Category Rank (#1 → #5)</option>
+            <option value="p2p-desc">Sort: P2P Score (Highest First)</option>
+            <option value="price-asc">Sort: Price (Low → High)</option>
+            <option value="price-desc">Sort: Price (High → Low)</option>
+          </select>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+
+        <!-- View Mode Toggle (Tapestry Mosaic vs Grouped) -->
+        <div class="inline-flex rounded-xl bg-slateCard border border-white/10 p-1">
+          <button id="view-tapestry-btn" onclick="setViewMode('tapestry')" class="px-3 py-1 rounded-lg text-xs font-medium bg-cyan-500/20 text-cyan-300 transition">
+            Tapestry Grid
+          </button>
+          <button id="view-grouped-btn" onclick="setViewMode('grouped')" class="px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition">
+            By Category
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Results Summary -->
+    <div class="flex items-center justify-between text-xs text-slate-400 mb-4 px-1">
+      <div id="results-counter">Showing 30 high-end devices</div>
+      <div class="hidden sm:flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> #1 Value King</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span> Click card for full telemetry</span>
+      </div>
+    </div>
+
+    <!-- Main Product Tapestry Container -->
+    <div id="products-container" class="space-y-10">
+      <!-- Cards injected dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden glass-panel rounded-2xl p-12 text-center my-8">
+      <i data-lucide="radar" class="w-12 h-12 text-slate-500 mx-auto mb-3"></i>
+      <h3 class="text-lg font-bold text-white mb-1">No matching flagship hardware</h3>
+      <p class="text-sm text-slate-400 mb-4">Try clearing your search query or switching back to all categories.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-sm font-medium hover:bg-cyan-500/30 transition">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Deployment & Architecture Footer -->
+  <footer class="border-t border-white/10 mt-16 bg-obsidian/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="flex items-center justify-center md:justify-start gap-2 text-sm font-bold text-white mb-1">
+          <i data-lucide="git-branch" class="w-4 h-4 text-cyan-400"></i>
+          <span>Zero-Build Single-File Architecture (GitHub → Vercel)</span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-xl">
+          Commit this standalone <code class="text-cyan-300 font-mono">index.html</code> to the root of any GitHub repository and import into Vercel with Framework Preset set to <span class="text-slate-200 font-medium">Other</span>. No <code class="font-mono">npm install</code> or build step required.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="copyDeployGuide()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition">
+          <i data-lucide="terminal" class="w-4 h-4 text-violet-400"></i>
+          <span>Copy Vercel Setup Steps</span>
+        </button>
+        <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
+          <i data-lucide="file-code-2" class="w-4 h-4"></i>
+          <span>Download Standalone index.html</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="closeDetailModal(event)">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7 relative" onclick="event.stopPropagation()">
+      <button onclick="closeDetailModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="detail-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div id="compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="closeCompareModal(event)">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-7 relative" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="columns-3" class="w-5 h-5 text-violet-400"></i>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Side-by-Side Flagship Comparison</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearCompare()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition">
+            Clear All
+          </button>
+          <button onclick="closeCompareModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="compare-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Data & Logic -->
+  <script>
+    // Complete dataset of 30 High-End Flagship Devices across 6 Categories
+    // Strictly ranked #1 to #5 per category according to Price-to-Performance (P2P)
+    const PRODUCTS = [
+      // ==================== 1. MICE (High-End) ====================
+      {
+        id: 'mouse-1',
+        category: 'Mice',
+        rank: 1,
+        name: 'Lamzu Maya X (8K)',
+        brand: 'Lamzu',
+        price: 119,
+        p2pScore: 9.8,
+        featuredSpan: true,
+        badge: 'Best Overall Value',
+        headlineSpec: '47g • PAW3950 • 8000Hz Dongle Included',
+        specs: {
+          'Sensor': 'PixArt PAW3950 (30,000 DPI)',
+          'Polling Rate': '8,000 Hz Wireless (Dongle Included)',
+          'Weight': '47g Ultralight Symmetrical',
+          'Switches': 'Omron Opticals',
+          'Software': 'Aurora Web-Based Driver (Zero Bloat)'
+        },
+        pros: ['Includes 8K dongle at $119 ($40 less than rivals)', 'Featherweight 47g structural rigidity', 'No background software needed via web configurator'],
+        cons: ['Battery drains faster at true 8000Hz polling'],
+        verdict: 'Delivers identical sensor performance and lower weight than $160+ flagships while bundling an 8K receiver out of the box.'
+      },
+      {
+        id: 'mouse-2',
+        category: 'Mice',
+        rank: 2,
+        name: 'Endgame Gear OP1 8k',
+        brand: 'Endgame Gear',
+        price: 75,
+        p2pScore: 9.7,
+        featuredSpan: false,
+        badge: 'Lowest Click Latency',
+        headlineSpec: '50.5g • True 8000Hz Wired • Hot-Swap Switches',
+        specs: {
+          'Sensor': 'PixArt PAW3395 (26,000 DPI)',
+          'Polling Rate': 'True Native 8,000 Hz Wired',
+          'Weight': '50.5g Claw-Grip Shape',
+          'Switches': 'Kailh GX Mechanical (Hot-Swappable)',
+          'Cable': 'Flex Cord 5.0 Paracord'
+        },
+        pros: ['Fastest click latency on the market at $75', 'Tool-free hot-swappable main switches', 'Zero wireless interference or charging anxiety'],
+        cons: ['Wired tether requires a mouse bungee', 'Narrow shape suits claw/fingertip grips best'],
+        verdict: 'Unmatched esports raw latency and build engineering at half the cost of wireless flagships.'
+      },
+      {
+        id: 'mouse-3',
+        category: 'Mice',
+        rank: 3,
+        name: 'Razer DeathAdder V3 HyperSpeed',
+        brand: 'Razer',
+        price: 100,
+        p2pScore: 9.4,
+        featuredSpan: false,
+        badge: 'Ergo P2P King',
+        headlineSpec: '55g • Focus X 26K • Refined Mid-Ergo',
+        specs: {
+          'Sensor': 'Razer Focus X 26K Optical',
+          'Polling Rate': '1,000 Hz (Upgradable to 8,000 Hz)',
+          'Weight': '55g Ergonomic Right-Handed',
+          'Switches': 'Razer Optical Gen-3 (90M clicks)',
+          'Battery': 'Up to 100 Hours'
+        },
+        pros: ['More refined ergonomic contour than the Pro model', '$60 cheaper than DeathAdder V3 Pro with lighter 55g shell', 'Smooth-touch flagship coating'],
+        cons: ['8K HyperPolling dongle sold separately'],
+        verdict: 'Outclasses its own $160 sibling in weight and shape refinement for $100.'
+      },
+      {
+        id: 'mouse-4',
+        category: 'Mice',
+        rank: 4,
+        name: 'Razer Viper V3 Pro',
+        brand: 'Razer',
+        price: 159,
+        p2pScore: 9.1,
+        featuredSpan: false,
+        badge: 'Pro Tour Standard',
+        headlineSpec: '54g • Focus Pro 35K Gen-2 • 8K Included',
+        specs: {
+          'Sensor': 'Focus Pro 35K Optical Gen-2',
+          'Polling Rate': '8,000 Hz Wireless (Dongle Included)',
+          'Weight': '54g Symmetrical',
+          'Switches': 'Razer Optical Gen-3',
+          'Battery': 'Up to 95 Hours (1K) / 17 Hours (8K)'
+        },
+        pros: ['Industry-leading sensor tracking & dynamic sensitivity', '8K HyperPolling dongle included in box', 'Locked-in symmetrical esports shape'],
+        cons: ['Premium $159 price tag', 'Requires Razer Synapse for initial setup'],
+        verdict: 'The gold-standard tournament wireless mouse, held back from #1 only by its $159 entry price.'
+      },
+      {
+        id: 'mouse-5',
+        category: 'Mice',
+        rank: 5,
+        name: 'Logitech G Pro X Superlight 2',
+        brand: 'Logitech G',
+        price: 159,
+        p2pScore: 8.9,
+        featuredSpan: false,
+        badge: 'Battery & Safe Shape',
+        headlineSpec: '60g • HERO 2 (44K DPI) • 95hr Battery',
+        specs: {
+          'Sensor': 'HERO 2 (44,000 DPI, 888 IPS)',
+          'Polling Rate': '8,000 Hz LIGHTSPEED Wireless',
+          'Weight': '60g Universal Potato Shape',
+          'Switches': 'LIGHTFORCE Hybrid Optical-Mechanical',
+          'Battery': 'Up to 95 Hours USB-C'
+        },
+        pros: ['Universal shape fits virtually every grip style', 'Best-in-class battery efficiency', '8K polling added via firmware without extra dongle'],
+        cons: ['Heavier (60g) and stiffer clicks than newer rivals', 'Stock PTFE skates are thin'],
+        verdict: 'Still the safest universal recommendation with unmatched battery endurance, though competitors offer lighter specs per dollar.'
+      },
+
+      // ==================== 2. KEYBOARDS (High-End) ====================
+      {
+        id: 'kb-1',
+        category: 'Keyboards',
+        rank: 1,
+        name: 'Wooting 80HE',
+        brand: 'Wooting',
+        price: 199,
+        p2pScore: 9.9,
+        featuredSpan: true,
+        badge: 'Competitive Gold Standard',
+        headlineSpec: 'Hall Effect Rapid Trigger • 8K Polling • Wootility Web',
+        specs: {
+          'Switches': 'Lekker L60 v2 Magnetic Hall Effect',
+          'Actuation': '0.1mm – 4.0mm Adjustable + Rapid Trigger',
+          'Polling Rate': 'True 8,000 Hz (<0.125ms latency)',
+          'Layout': '80% Compact TKL with LED Status Bar',
+          'Software': 'Wootility Web Driver (Onboard Memory)'
+        },
+        pros: ['Unbeatable Rapid Trigger & Snappy Tappy (SOCD) firmware', '8K polling + gasket mount with improved acoustics', 'Zero background bloatware via Wootility web app'],
+        cons: ['PCR plastic case at $199 (Zinc alloy case is extra)'],
+        verdict: 'Sets the benchmark for competitive keyboard performance and software longevity—every rival is still chasing Wootility.'
+      },
+      {
+        id: 'kb-2',
+        category: 'Keyboards',
+        rank: 2,
+        name: 'NuPhy Field75 HE',
+        brand: 'NuPhy',
+        price: 149,
+        p2pScore: 9.5,
+        featuredSpan: false,
+        badge: 'Best HE Value',
+        headlineSpec: 'Magnetic Jade Switches • 8K Polling • $149',
+        specs: {
+          'Switches': 'Gateron Magnetic Jade / White',
+          'Actuation': '0.1mm – 4.0mm + Dynamic Rapid Trigger',
+          'Polling Rate': '8,000 Hz Wired',
+          'Layout': '75% with Macro Keys & Volume Roller',
+          'Software': 'NuPhyIO Web Configurator'
+        },
+        pros: ['Under $150 with true 8K polling and Gateron Magnetic Jades', 'Superior thocky typing acoustics out of the box', 'Web-based NuPhyIO driver'],
+        cons: ['Bold industrial aesthetic is polarizing'],
+        verdict: 'Delivers 95% of Wooting’s competitive speed with better stock switch sound for $50 less.'
+      },
+      {
+        id: 'kb-3',
+        category: 'Keyboards',
+        rank: 3,
+        name: 'Keychron Q1 HE',
+        brand: 'Keychron',
+        price: 219,
+        p2pScore: 9.3,
+        featuredSpan: false,
+        badge: 'CNC Aluminum + Wireless HE',
+        headlineSpec: 'Full CNC 6063 Aluminum • Gateron 2.0 Magnetic • 2.4GHz',
+        specs: {
+          'Switches': 'Gateron Double-Rail Magnetic Hall Effect',
+          'Chassis': 'Full CNC-Machined 6063 Aluminum (1.7kg)',
+          'Connectivity': '2.4GHz (1000Hz), Bluetooth 5.1, USB-C',
+          'Mount': 'Double-Gasket Design + Acoustic Foams',
+          'Firmware': 'QMK + Keychron Launcher Web App'
+        },
+        pros: ['Heavyweight custom-grade CNC aluminum chassis', 'Combines Hall Effect Rapid Trigger with 2.4GHz wireless', 'Mac & Windows native support'],
+        cons: ['1000Hz max polling vs 8000Hz on wired esports boards'],
+        verdict: 'The best hybrid custom enthusiast keyboard for typists who also demand magnetic gaming features.'
+      },
+      {
+        id: 'kb-4',
+        category: 'Keyboards',
+        rank: 4,
+        name: 'ASUS ROG Azoth',
+        brand: 'ASUS ROG',
+        price: 249,
+        p2pScore: 8.9,
+        featuredSpan: false,
+        badge: 'Custom Enthusiast Build',
+        headlineSpec: 'OLED Display • Gasket Mount • Lube Kit Included',
+        specs: {
+          'Switches': 'Pre-lubed ROG NX Snow (Hot-Swappable)',
+          'Chassis': 'Aluminum Top Cover + Silicone Gasket Mount',
+          'Connectivity': 'ROG SpeedNova 2.4GHz, BT, Wired',
+          'Extras': '2-inch OLED Screen + Full Switch Lube Kit',
+          'Battery': 'Up to 2,000+ Hours (OLED/RGB off)'
+        },
+        pros: ['Genuinely custom-tier typing acoustics from a mainstream brand', 'Includes switch opener, lube station, and Krytox lube', 'Insane multi-month wireless battery life'],
+        cons: ['Armoury Crate software is heavy', 'Traditional mechanical switches (no Rapid Trigger)'],
+        verdict: 'Brought enthusiast gasket-mount acoustics and DIY modding accessories to mainstream wireless gaming.'
+      },
+      {
+        id: 'kb-5',
+        category: 'Keyboards',
+        rank: 5,
+        name: 'Razer Huntsman V3 Pro TKL',
+        brand: 'Razer',
+        price: 219,
+        p2pScore: 8.7,
+        featuredSpan: false,
+        badge: 'Esports Optical TKL',
+        headlineSpec: 'Analog Optical Gen-2 • Onboard Rapid Trigger',
+        specs: {
+          'Switches': 'Razer Analog Optical Switches Gen-2',
+          'Actuation': '0.1mm – 4.0mm + Snap Tap Mode',
+          'Chassis': 'Brushed 5052 Aluminum Top Plate',
+          'Extras': 'Magnetic Leatherette Wrist Rest + LED Array',
+          'Storage': '6 Onboard Profiles (No software needed)'
+        },
+        pros: ['Instant on-the-fly actuation & Rapid Trigger adjustment via dial', 'Includes plush magnetic wrist rest', 'Widely available globally'],
+        cons: ['Hollower keystroke acoustics compared to NuPhy/Keychron', '1000Hz polling rate'],
+        verdict: 'A reliable tournament workhorse with zero-software onboard adjustments, though acoustics trail enthusiast rivals.'
+      },
+
+      // ==================== 3. MONITORS (High-End) ====================
+      {
+        id: 'mon-1',
+        category: 'Monitors',
+        rank: 1,
+        name: 'MSI MPG 271QRX QD-OLED',
+        brand: 'MSI',
+        price: 749,
+        p2pScore: 9.8,
+        featuredSpan: true,
+        badge: 'OLED Price-to-Perf King',
+        headlineSpec: '27" 1440p 360Hz QD-OLED • 0.03ms • 90W USB-C',
+        specs: {
+          'Panel': '26.5" Samsung 3rd-Gen QD-OLED (2560x1440)',
+          'Refresh & Response': '360Hz • 0.03ms GtG',
+          'Connectivity': 'HDMI 2.1 (48Gbps), DP 1.4a, 90W USB-C PD + KVM',
+          'HDR': 'DisplayHDR True Black 400 (1000 nits peak)',
+          'Warranty': '3-Year Burn-In Coverage Included'
+        },
+        pros: ['$150–$250 cheaper than competing 360Hz QD-OLEDs', 'Full-bandwidth HDMI 2.1 + 90W USB-C KVM switch', '3-year burn-in warranty with OLED Care 2.0'],
+        cons: ['Subpixel text fringing slightly noticeable in office apps'],
+        verdict: 'Undercuts every rival 360Hz QD-OLED by hundreds of dollars while offering superior port selection and 90W USB-C.'
+      },
+      {
+        id: 'mon-2',
+        category: 'Monitors',
+        rank: 2,
+        name: 'Alienware AW3225QF',
+        brand: 'Dell Alienware',
+        price: 899,
+        p2pScore: 9.5,
+        featuredSpan: false,
+        badge: 'Best 4K 240Hz Value',
+        headlineSpec: '32" 4K 240Hz Curved QD-OLED • Dolby Vision • eARC',
+        specs: {
+          'Panel': '31.6" 1700R Curved 4K QD-OLED (3840x2160)',
+          'Refresh & Response': '240Hz • 0.03ms GtG',
+          'HDR & Color': 'Dolby Vision + HDR True Black 400, 99% DCI-P3',
+          'Connectivity': '2x HDMI 2.1 (eARC), 1x DP 1.4',
+          'Warranty': '3-Year Advanced Exchange Burn-In Warranty'
+        },
+        pros: ['Frequently drops to $899—cheapest flagship 32" 4K 240Hz OLED', 'Dolby Vision HDR + HDMI eARC for Dolby Atmos soundbars', 'Dell’s top-tier 3-year advance replacement warranty'],
+        cons: ['No 3.5mm headphone jack (relies on eARC/USB)', 'Subtle 1700R curve'],
+        verdict: 'The most affordable entry into endgame 32-inch 4K 240Hz QD-OLED gaming without sacrificing HDR accuracy.'
+      },
+      {
+        id: 'mon-3',
+        category: 'Monitors',
+        rank: 3,
+        name: 'ASUS ROG Swift OLED PG27AQDP',
+        brand: 'ASUS ROG',
+        price: 999,
+        p2pScore: 9.2,
+        featuredSpan: false,
+        badge: '480Hz Motion Clarity',
+        headlineSpec: '27" 1440p 480Hz WOLED • ELMB BFI • RGWB Subpixels',
+        specs: {
+          'Panel': '26.5" 480Hz MLA+ WOLED (2560x1440)',
+          'Refresh & Response': '480Hz • 0.03ms GtG + OLED Anti-Flicker',
+          'Subpixel Layout': 'New RGWB Layout (Crisp Text Clarity)',
+          'Features': 'ELMB Black Frame Insertion (240Hz), AI Assistant',
+          'Warranty': '3-Year OLED Burn-In Warranty'
+        },
+        pros: ['Unrivaled 480Hz OLED motion clarity for competitive FPS', 'RGWB subpixel structure eliminates text fringing', 'High full-screen SDR brightness via MLA+'],
+        cons: ['DisplayPort 1.4 (uses DSC) instead of DP 2.1', '$250 more than 360Hz QD-OLEDs'],
+        verdict: 'The undisputed motion-clarity champion for competitive Valorant/CS2 players who also use their monitor for productivity.'
+      },
+      {
+        id: 'mon-4',
+        category: 'Monitors',
+        rank: 4,
+        name: 'Samsung Odyssey OLED G8 (G80SD)',
+        brand: 'Samsung',
+        price: 999,
+        p2pScore: 9.0,
+        featuredSpan: false,
+        badge: 'Glare-Free Matte 4K',
+        headlineSpec: '32" 4K 240Hz QD-OLED • Glare-Free Matte • Vapor Chamber',
+        specs: {
+          'Panel': '32" Flat 4K QD-OLED with OLED Glare-Free Coating',
+          'Refresh & Response': '240Hz • 0.03ms GtG',
+          'Cooling': 'Pulsating Heat Pipe (Vapor Chamber) Thermal Control',
+          'Smart OS': 'Tizen Smart TV Apps + NQ8 AI Gen3 Upscaling',
+          'Build': 'Ultra-Slim 3.9mm Metal Design'
+        },
+        pros: ['Zero reflections in bright sunlit rooms thanks to Glare-Free coating', 'Dynamic vapor chamber cooling prevents burn-in', 'Doubles as a standalone 4K Smart TV'],
+        cons: ['Smart TV remote/OSD menu adds complexity for PC-only users'],
+        verdict: 'Best 4K 240Hz OLED for bright rooms where glossy QD-OLED panels suffer from purple ambient reflection.'
+      },
+      {
+        id: 'mon-5',
+        category: 'Monitors',
+        rank: 5,
+        name: 'LG UltraGear 32GS95UE-B',
+        brand: 'LG',
+        price: 1099,
+        p2pScore: 8.8,
+        featuredSpan: false,
+        badge: 'Dual-Mode 4K240 / 1080p480',
+        headlineSpec: '32" 4K 240Hz ↔ 1080p 480Hz Dual-Mode • Pixel Sound',
+        specs: {
+          'Panel': '31.5" MLA+ WOLED Dual-Mode',
+          'Modes': '4K @ 240Hz OR 1080p @ 480Hz via Hardware Hotkey',
+          'Audio': 'Pixel Sound (Screen-Integrated DTS Virtual:X Speakers)',
+          'Connectivity': '2x HDMI 2.1, 1x DP 1.4',
+          'Design': 'Virtually Borderless 4-Side Bezel'
+        },
+        pros: ['Instant hardware switch between 4K AAA immersion and 480Hz esports', 'Surprisingly rich built-in Pixel Sound speakers', 'Minimalist zero-gamer-bling aesthetic'],
+        cons: ['1080p mode looks soft on a 32-inch screen', 'Higher $1,099 MSRP'],
+        verdict: 'Two endgame monitors fused into one sleek frame, albeit at a flagship price premium.'
+      },
+
+      // ==================== 4. SMARTPHONES (High-End) ====================
+      {
+        id: 'phone-1',
+        category: 'Smartphones',
+        rank: 1,
+        name: 'OnePlus 13',
+        brand: 'OnePlus',
+        price: 899,
+        p2pScore: 9.8,
+        featuredSpan: true,
+        badge: 'Flagship Value Disruptor',
+        headlineSpec: 'Snapdragon 8 Elite • 6000mAh Si-C • 100W + IP69',
+        specs: {
+          'Processor': 'Qualcomm Snapdragon 8 Elite (3nm)',
+          'Display': '6.82" 2K 120Hz LTPO 4.1 BOE X2 (4500 nits peak)',
+          'Battery & Charging': '6,000mAh Silicon-Carbon • 100W Wired / 50W Wireless',
+          'Cameras': 'Triple 50MP Hasselblad (LYT-808 Main + 3x Triprism Tele)',
+          'Durability': 'IP68 + IP69 High-Pressure Water Jet Resistance'
+        },
+        pros: ['$300–$400 cheaper than Galaxy Ultra / iPhone Pro Max', 'Massive 6,000mAh Silicon-Carbon battery lasts 2 full days', '100W charger included in box (0-100% in 36 mins)'],
+        cons: ['4 years of OS updates vs 7 years on Pixel/Samsung'],
+        verdict: 'Undercuts the $1,299 ultra-flagships by $400 while beating them in battery capacity, charging speed, and display brightness.'
+      },
+      {
+        id: 'phone-2',
+        category: 'Smartphones',
+        rank: 2,
+        name: 'Google Pixel 10 Pro',
+        brand: 'Google',
+        price: 999,
+        p2pScore: 9.4,
+        featuredSpan: false,
+        badge: 'Best Still Camera & AI',
+        headlineSpec: 'Tensor G5 (TSMC 3nm) • 50MP Triple Pro • 7 Yrs OS',
+        specs: {
+          'Processor': 'Google Tensor G5 (TSMC 3nm)',
+          'Display': '6.3" Super Actua LTPO OLED (1–120Hz, 3000 nits)',
+          'Cameras': '50MP Main + 48MP Ultrawide + 48MP 5x Periscope',
+          'Software': 'Android + 7 Years OS, Pixel Drops & Gemini AI',
+          'Memory': '16GB LPDDR5X RAM'
+        },
+        pros: ['TSMC-fabricated Tensor G5 fixes thermal & efficiency gaps', 'Unmatched point-and-shoot computational photography', 'Compact Pro form factor with full flagship periscope zoom'],
+        cons: ['Charging speed (~30W) lags behind Chinese flagships'],
+        verdict: 'The smartest compact flagship on the market, combining top-tier cameras, 16GB RAM, and 7 years of updates under $1,000.'
+      },
+      {
+        id: 'phone-3',
+        category: 'Smartphones',
+        rank: 3,
+        name: 'Samsung Galaxy S25 Ultra',
+        brand: 'Samsung',
+        price: 1299,
+        p2pScore: 9.1,
+        featuredSpan: false,
+        badge: 'All-in-One Powerhouse',
+        headlineSpec: 'SD 8 Elite for Galaxy • Gorilla Armor 2 • S-Pen',
+        specs: {
+          'Processor': 'Snapdragon 8 Elite for Galaxy (Overclocked)',
+          'Display': '6.9" QHD+ Dynamic AMOLED 2X • Gorilla Armor 2 Anti-Reflective',
+          'Cameras': '200MP Main + 50MP UW + 50MP 5x + 10MP 3x',
+          'Chassis': 'Grade 5 Titanium Frame + Built-In S-Pen',
+          'Software': 'One UI 7 + Galaxy AI + 7 Years Updates'
+        },
+        pros: ['Gorilla Armor 2 anti-reflective glass is unmatched outdoors', 'Most versatile quad-camera zoom range + built-in S-Pen', '7 years of OS & security support'],
+        cons: ['Steep $1,299 MSRP', '45W charging & 5000mAh battery unchanged'],
+        verdict: 'The Swiss Army knife of smartphones—nothing matches its anti-reflective screen and S-Pen utility, though you pay a $1,299 premium.'
+      },
+      {
+        id: 'phone-4',
+        category: 'Smartphones',
+        rank: 4,
+        name: 'Apple iPhone 17 Pro Max',
+        brand: 'Apple',
+        price: 1199,
+        p2pScore: 8.9,
+        featuredSpan: false,
+        badge: 'Video & Ecosystem King',
+        headlineSpec: 'A19 Pro (3nm) • 4K120 ProRes • Best Resale Value',
+        specs: {
+          'Processor': 'Apple A19 Pro (2nd-Gen 3nm)',
+          'Display': '6.9" Super Retina XDR ProMotion (1–120Hz)',
+          'Cameras': 'Triple 48MP Fusion System • 4K120 Dolby Vision / ProRes Log',
+          'Battery': '33+ Hours Video Playback',
+          'Ecosystem': 'iOS, Apple Watch, AirPods, MagSafe, Highest Resale'
+        },
+        pros: ['Untouchable pro video recording & color science', 'Highest 3-year resale value lowers true net ownership cost', 'Industry-leading single-core CPU efficiency'],
+        cons: ['Slow wired/MagSafe charging speeds', 'Closed ecosystem customization'],
+        verdict: 'The undisputed video creation flagship with unmatched resale retention, balancing its $1,199 entry cost.'
+      },
+      {
+        id: 'phone-5',
+        category: 'Smartphones',
+        rank: 5,
+        name: 'Xiaomi 15 Ultra',
+        brand: 'Xiaomi',
+        price: 1199,
+        p2pScore: 8.7,
+        featuredSpan: false,
+        badge: '1-Inch Leica Optics',
+        headlineSpec: '1" LYT-900 Sensor • 200MP 4.3x Periscope • SD 8 Elite',
+        specs: {
+          'Processor': 'Qualcomm Snapdragon 8 Elite',
+          'Cameras': '1-inch 50MP LYT-900 + 200MP 100mm Leica Periscope',
+          'Display': '6.73" 2K 120Hz LTPO AMOLED (3200 nits)',
+          'Battery': '5,410mAh (Global) • 90W Wired / 80W Wireless',
+          'Build': 'Aerospace Glass Fiber / Leica Camera Styling'
+        },
+        pros: ['DSLR-grade 1-inch primary sensor + 200MP telephoto detail', '80W wireless charging outpaces wired rivals', 'Optional photography grip kit'],
+        cons: ['HyperOS still includes pre-installed bloatware', 'Heavy top-balanced camera bump'],
+        verdict: 'The ultimate pocket camera hardware for mobile photography purists.'
+      },
+
+      // ==================== 5. TABLETS (High-End) ====================
+      {
+        id: 'tab-1',
+        category: 'Tablets',
+        rank: 1,
+        name: 'OnePlus Pad 2',
+        brand: 'OnePlus',
+        price: 549,
+        p2pScore: 9.8,
+        featuredSpan: true,
+        badge: 'Unbeatable Tablet P2P',
+        headlineSpec: 'Snapdragon 8 Gen 3 • 12.1" 3K 144Hz 7:5 • 67W',
+        specs: {
+          'Processor': 'Qualcomm Snapdragon 8 Gen 3 + 12GB RAM',
+          'Display': '12.1" 3K (3000x2120) 144Hz 7:5 ReadFit LCD (900 nits)',
+          'Battery': '9,510mAh • 67W SUPERVOOC Fast Charging',
+          'Audio': '6 Omnibearing Hi-Res Speakers',
+          'Multitasking': 'Open Canvas 3-App Split Screen'
+        },
+        pros: ['Flagship Snapdragon 8 Gen 3 power at half the price of iPad Pro/Tab S10+', 'Productivity-friendly 7:5 aspect ratio', 'Open Canvas is the best tablet multitasking UI'],
+        cons: ['IPS LCD panel instead of OLED (though 900 nits & Dolby Vision)'],
+        verdict: 'Destroys tablet pricing conventions—true flagship silicon and 144Hz 3K display for $549.'
+      },
+      {
+        id: 'tab-2',
+        category: 'Tablets',
+        rank: 2,
+        name: 'Apple iPad Air 13" (M3)',
+        brand: 'Apple',
+        price: 799,
+        p2pScore: 9.4,
+        featuredSpan: false,
+        badge: 'Big-Screen M-Series Value',
+        headlineSpec: 'Apple M3 Chip • 13" Liquid Retina • Pencil Pro',
+        specs: {
+          'Processor': 'Apple M3 (8-Core CPU, 9-Core GPU, Ray Tracing)',
+          'Display': '13" Liquid Retina IPS (2732x2048, P3 Wide Color)',
+          'Accessories': 'Supports Apple Pencil Pro & Magic Keyboard',
+          'Camera': 'Landscape 12MP Center Stage Front Camera',
+          'Storage': '128GB Base (Up to 1TB)'
+        },
+        pros: ['Brings the 13-inch canvas down to $799 ($500 less than 13" iPad Pro)', 'Desktop-class M3 chip runs Logic Pro & Final Cut effortlessly', 'Full Apple Pencil Pro squeeze/barrel-roll support'],
+        cons: ['60Hz refresh rate screen', 'Magic Keyboard accessory costs $349 extra'],
+        verdict: 'The sweet spot of Apple’s lineup—massive 13-inch M3 productivity without the $1,299 Pro tax.'
+      },
+      {
+        id: 'tab-3',
+        category: 'Tablets',
+        rank: 3,
+        name: 'Samsung Galaxy Tab S10+',
+        brand: 'Samsung',
+        price: 999,
+        p2pScore: 9.1,
+        featuredSpan: false,
+        badge: 'Anti-Reflective OLED + S-Pen',
+        headlineSpec: '12.4" Dynamic AMOLED 2X • S-Pen Included • IP68',
+        specs: {
+          'Processor': 'MediaTek Dimensity 9300+ (4nm)',
+          'Display': '12.4" 120Hz Dynamic AMOLED 2X Anti-Reflective',
+          'Included': 'Low-Latency S-Pen Included in Box',
+          'Durability': 'IP68 Water & Dust Resistant Armor Aluminum',
+          'Productivity': 'Samsung DeX Desktop Window Mode'
+        },
+        pros: ['Anti-reflective 120Hz OLED display rivals iPad Pro Tandem OLED', 'S-Pen included free in the box (saves $129)', 'IP68 water resistance + microSD expansion'],
+        cons: ['Android tablet app ecosystem still trails iPadOS for pro creative apps'],
+        verdict: 'Includes an anti-reflective 120Hz OLED and S-Pen at $999, making it a far better value bundle than Apple’s Pro tier.'
+      },
+      {
+        id: 'tab-4',
+        category: 'Tablets',
+        rank: 4,
+        name: 'Apple iPad Pro 11" (M4)',
+        brand: 'Apple',
+        price: 999,
+        p2pScore: 8.9,
+        featuredSpan: false,
+        badge: 'Tandem OLED Masterpiece',
+        headlineSpec: 'Apple M4 • Ultra Retina XDR Tandem OLED • 5.3mm',
+        specs: {
+          'Processor': 'Apple M4 (Up to 10-Core CPU/GPU)',
+          'Display': '11" Tandem OLED Ultra Retina XDR (10–120Hz, 1600 nits HDR)',
+          'Chassis': '5.3mm Ultra-Thin Recycled Aluminum (444g)',
+          'Connectivity': 'Thunderbolt / USB 4 (40Gbps), Wi-Fi 6E',
+          'Audio': '4-Speaker Studio Audio'
+        },
+        pros: ['Tandem OLED is the brightest, highest-contrast mobile display ever made', 'Impossibly thin 5.3mm & 444g ergonomics', 'M4 chip outpaces most thin-and-light laptops'],
+        cons: ['iPadOS software limits M4 hardware potential', 'Accessories push total cost over $1,400'],
+        verdict: 'Unrivaled display and silicon engineering, kept at #4 solely due to accessory pricing and iPadOS constraints.'
+      },
+      {
+        id: 'tab-5',
+        category: 'Tablets',
+        rank: 5,
+        name: 'Microsoft Surface Pro 11 (OLED)',
+        brand: 'Microsoft',
+        price: 1199,
+        p2pScore: 8.5,
+        featuredSpan: false,
+        badge: 'Full Windows 11 2-in-1',
+        headlineSpec: 'Snapdragon X Elite • 13" 120Hz OLED • Full Desktop OS',
+        specs: {
+          'Processor': 'Qualcomm Snapdragon X Elite (12-Core + 45 TOPS NPU)',
+          'Display': '13" PixelSense Flow OLED (2880x1920, 120Hz)',
+          'OS': 'Full Windows 11 Pro/Home + Copilot+ AI',
+          'Ports': '2x USB-C / USB4 + Surface Connect',
+          'Battery': 'Up to 14 Hours Local Video Playback'
+        },
+        pros: ['Runs full desktop Windows apps, VS Code, and x86 emulation', 'Gorgeous 120Hz OLED touchscreen with built-in kickstand', 'Finally delivers all-day ARM battery life on Windows'],
+        cons: ['Flex Keyboard + Slim Pen bundle costs $350–$450 extra', 'Some niche x86 drivers/anti-cheat games unsupported on ARM'],
+        verdict: 'The only tablet that genuinely replaces a full Windows laptop, though mandatory keyboard add-ons hurt P2P.'
+      },
+
+      // ==================== 6. LAPTOPS (High-End) ====================
+      {
+        id: 'lap-1',
+        category: 'Laptops',
+        rank: 1,
+        name: 'ASUS ROG Zephyrus G14 (OLED)',
+        brand: 'ASUS ROG',
+        price: 1599,
+        p2pScore: 9.7,
+        featuredSpan: true,
+        badge: 'Best All-Rounder Flagship',
+        headlineSpec: 'Ryzen AI 9 HX 370 • RTX 4070 • 14" 3K 120Hz OLED',
+        specs: {
+          'CPU': 'AMD Ryzen AI 9 HX 370 (12-Core / 24-Thread, 50 TOPS NPU)',
+          'GPU': 'NVIDIA GeForce RTX 4070 Laptop (90W + MUX Switch)',
+          'Display': '14" 3K (2880x1800) 120Hz ROG Nebula OLED (G-SYNC)',
+          'Chassis': 'CNC-Milled Aluminum Unibody • 1.50 kg (3.31 lbs)',
+          'Audio & Battery': '6-Speaker Woofer Array • 73Wh (9+ Hrs Light Use)'
+        },
+        pros: ['MacBook-grade CNC aluminum chassis & speakers at 3.3 lbs', 'Color-accurate 3K 120Hz G-SYNC OLED display', 'Regularly available around $1,599—unmatched portability-per-dollar'],
+        cons: ['Soldered LPDDR5X RAM (choose 32GB config if possible)', 'Bottom chassis gets warm under full GPU load'],
+        verdict: 'The closest thing to a Windows MacBook Pro that can also play Cyberpunk 2077 at high settings—an undisputed P2P triumph.'
+      },
+      {
+        id: 'lap-2',
+        category: 'Laptops',
+        rank: 2,
+        name: 'Apple MacBook Pro 14" (M4 Pro)',
+        brand: 'Apple',
+        price: 1999,
+        p2pScore: 9.5,
+        featuredSpan: false,
+        badge: 'Creator & Dev Benchmark',
+        headlineSpec: 'M4 Pro (14-Core) • 24GB Unified RAM • 120Hz XDR',
+        specs: {
+          'CPU/GPU': 'Apple M4 Pro (Up to 14-Core CPU / 20-Core GPU)',
+          'Memory': '24GB Unified Memory Base (273GB/s Bandwidth)',
+          'Display': '14.2" Liquid Retina XDR Mini-LED (120Hz, 1600 nits)',
+          'Ports': '3x Thunderbolt 5 (120Gbps), HDMI, SDXC, MagSafe 3',
+          'Battery': 'Up to 22 Hours Real-World Endurance'
+        },
+        pros: ['24GB unified RAM now standard at $1,999 + Thunderbolt 5', 'Full CPU/GPU performance whether plugged in or on battery', 'Best laptop speakers, mic array, and Mini-LED HDR screen'],
+        cons: ['Not built for native AAA Windows gaming', 'Apple storage upgrade tiers remain expensive'],
+        verdict: 'With 24GB RAM standard and Thunderbolt 5 at $1,999, the M4 Pro 14" is the highest-value workstation laptop for developers and creators.'
+      },
+      {
+        id: 'lap-3',
+        category: 'Laptops',
+        rank: 3,
+        name: 'Lenovo Legion Pro 7i (Gen 9)',
+        brand: 'Lenovo',
+        price: 2199,
+        p2pScore: 9.3,
+        featuredSpan: false,
+        badge: 'Best Raw FPS-per-Dollar',
+        headlineSpec: 'Core i9-14900HX • Full-Wattage RTX 4080 (175W)',
+        specs: {
+          'CPU': 'Intel Core i9-14900HX (24 Cores / 32 Threads)',
+          'GPU': 'NVIDIA GeForce RTX 4080 (Full 175W TGP)',
+          'Display': '16" WQXGA (2560x1600) 240Hz IPS (500 nits, 100% DCI-P3)',
+          'Cooling': 'ColdFront Vapor Chamber + Liquid Metal',
+          'Upgradeability': '2x DDR5 SODIMM + 2x M.2 PCIe Gen 4 Slots'
+        },
+        pros: ['Full-power 175W RTX 4080 crushes thin-and-light 4070 laptops by +45% FPS', 'Usually $600–$800 cheaper than Razer/ASUS 4080 flagships', 'User-upgradable RAM and dual SSDs'],
+        cons: ['Bulky 2.62 kg chassis + large 330W GaN brick', 'Short ~4-hour battery life off charger'],
+        verdict: 'The undisputed king of raw framerate-per-dollar for enthusiasts who want desktop-replacement horsepower without paying $3,000+.'
+      },
+      {
+        id: 'lap-4',
+        category: 'Laptops',
+        rank: 4,
+        name: 'ASUS Zenbook S 16 (OLED)',
+        brand: 'ASUS',
+        price: 1699,
+        p2pScore: 9.0,
+        featuredSpan: false,
+        badge: 'Ultra-Thin 16" OLED',
+        headlineSpec: 'Ryzen AI 9 HX 370 • 16" 3K 120Hz OLED • 1.1cm Thin',
+        specs: {
+          'CPU': 'AMD Ryzen AI 9 HX 370 (Radeon 890M iGPU)',
+          'Display': '16" 3K (2880x1800) 120Hz Lumina OLED Touchscreen',
+          'Chassis': 'Ceraluminum Lid • 1.19cm Thin • 1.50 kg (3.31 lbs)',
+          'Memory & Storage': '32GB LPDDR5X + 1TB PCIe 4.0 SSD',
+          'Battery': '78Wh Battery • Whisper-Quiet Dual-Fan Vapor Chamber'
+        },
+        pros: ['16-inch 120Hz OLED laptop weighing just 3.31 lbs', '32GB RAM included at $1,699', 'Scratch-resistant Ceraluminum ceramic-aluminum finish'],
+        cons: ['28W TDP cap limits sustained multi-core rendering vs thicker laptops'],
+        verdict: 'Delivers a sprawling 16-inch 120Hz OLED canvas and 32GB RAM in an ultrabook lighter than most 14-inch machines.'
+      },
+      {
+        id: 'lap-5',
+        category: 'Laptops',
+        rank: 5,
+        name: 'Razer Blade 16 (OLED)',
+        brand: 'Razer',
+        price: 2999,
+        p2pScore: 8.4,
+        featuredSpan: false,
+        badge: 'Luxury CNC Flagship',
+        headlineSpec: 'Core i9-14900HX • RTX 4080/4090 • 16" 240Hz QHD+ OLED',
+        specs: {
+          'CPU': 'Intel Core i9-14900HX (24 Cores)',
+          'GPU': 'NVIDIA GeForce RTX 4080 / 4090 (Up to 175W)',
+          'Display': '16" 240Hz QHD+ (2560x1600) 0.2ms OLED (Calman Verified)',
+          'Chassis': 'Single-Block CNC Anodized Black Aluminum',
+          'IO': 'Thunderbolt 4, UHS-II SD Card Reader, Vapor Chamber'
+        },
+        pros: ['World’s first 16" 240Hz OLED laptop display—stunning contrast & speed', 'Unmatched CNC unibody fit and finish', 'Packs 175W GPU power into a relatively compact 16" frame'],
+        cons: ['Eye-watering $2,999+ starting price hurts Price-to-Performance', 'Fingerprint-magnet anodized black finish'],
+        verdict: 'The Ferrari of Windows laptops—exquisite materials and 240Hz OLED visuals, though diminished P2P ratio places it #5.'
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'All', label: 'All Flagships (30)', icon: 'layout-grid' },
+      { id: 'Mice', label: 'Mice', icon: 'mouse' },
+      { id: 'Keyboards', label: 'Keyboards', icon: 'keyboard' },
+      { id: 'Monitors', label: 'Monitors', icon: 'monitor' },
+      { id: 'Smartphones', label: 'Smartphones', icon: 'smartphone' },
+      { id: 'Tablets', label: 'Tablets', icon: 'tablet' },
+      { id: 'Laptops', label: 'Laptops', icon: 'laptop' }
+    ];
+
+    // App State
+    let state = {
+      selectedCategory: 'All',
+      searchQuery: '',
+      sortBy: 'rank',
+      viewMode: 'tapestry', // 'tapestry' or 'grouped'
+      compareIds: []
+    };
+
+    // Toast Notification Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // Category Badge Colors
+    function getCategoryTheme(category) {
+      const map = {
+        'Mice': { pill: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30', icon: 'mouse' },
+        'Keyboards': { pill: 'bg-violet-500/15 text-violet-300 border-violet-500/30', icon: 'keyboard' },
+        'Monitors': { pill: 'bg-blue-500/15 text-blue-300 border-blue-500/30', icon: 'monitor' },
+        'Smartphones': { pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', icon: 'smartphone' },
+        'Tablets': { pill: 'bg-amber-500/15 text-amber-300 border-amber-500/30', icon: 'tablet' },
+        'Laptops': { pill: 'bg-rose-500/15 text-rose-300 border-rose-500/30', icon: 'laptop' }
+      };
+      return map[category] || { pill: 'bg-slate-500/15 text-slate-300 border-slate-500/30', icon: 'cpu' };
+    }
+
+    // Rank Styling
+    function getRankBadge(rank) {
+      if (rank === 1) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-gradient-to-r from-amber-500/25 to-yellow-500/15 text-amber-300 border border-amber-400/40 shadow-sm shadow-amber-500/10">
+          <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i> #1 P2P
+        </span>`;
+      }
+      if (rank === 2) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">#2</span>`;
+      }
+      if (rank === 3) {
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-violet-500/15 text-violet-300 border border-violet-500/30">#3</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-white/5 text-slate-300 border border-white/10">#${rank}</span>`;
+    }
+
+    // Render Category Pills
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat.id;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition ${
+              isActive
+                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 shadow-sm shadow-cyan-500/10'
+                : 'bg-slateCard text-slate-400 border border-white/10 hover:text-slate-200 hover:border-white/20'
+            }"
+          >
+            <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Filter & Sort Logic
+    function getFilteredProducts() {
+      let filtered = PRODUCTS.filter(p => {
+        const matchesCat = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+        if (!matchesCat) return false;
+        if (!state.searchQuery.trim()) return true;
+
+        const q = state.searchQuery.toLowerCase();
+        const specValues = Object.values(p.specs).join(' ').toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.headlineSpec.toLowerCase().includes(q) ||
+          p.badge.toLowerCase().includes(q) ||
+          specValues.includes(q)
+        );
+      });
+
+      // Sort
+      filtered.sort((a, b) => {
+        if (state.sortBy === 'rank') {
+          if (a.rank !== b.rank) return a.rank - b.rank;
+          return b.p2pScore - a.p2pScore;
+        }
+        if (state.sortBy === 'p2p-desc') return b.p2pScore - a.p2pScore;
+        if (state.sortBy === 'price-asc') return a.price - b.price;
+        if (state.sortBy === 'price-desc') return b.price - a.price;
+        return 0;
+      });
+
+      return filtered;
+    }
+
+    // Render Single Product Card
+    function createProductCardHTML(product, allowSpan = true) {
+      const catTheme = getCategoryTheme(product.category);
+      const isCompared = state.compareIds.includes(product.id);
+      const isRankOne = product.rank === 1;
+      const spanClass = allowSpan && isRankOne ? 'md:col-span-2 lg:col-span-2' : '';
+
+      // Top 3 specs preview
+      const specEntries = Object.entries(product.specs).slice(0, isRankOne && allowSpan ? 4 : 3);
+      const scorePercent = Math.round(product.p2pScore * 10);
+
+      return `
+        <article
+          onclick="openDetailModal('${product.id}')"
+          class="glass-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer relative group ${spanClass} ${
+            isRankOne ? 'border-amber-500/25 bg-gradient-to-br from-amber-500/[0.04] via-slateCard to-obsidian' : ''
+          }"
+        >
+          <div>
+            <!-- Top Row: Rank, Category, Compare Toggle -->
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                ${getRankBadge(product.rank)}
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border ${catTheme.pill}">
+                  <i data-lucide="${catTheme.icon}" class="w-3 h-3"></i>
+                  ${product.category}
+                </span>
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/5 text-slate-300 border border-white/5">
+                  ${product.badge}
+                </span>
+              </div>
+
+              <button
+                onclick="toggleCompare(event, '${product.id}')"
+                title="${isCompared ? 'Remove from Compare' : 'Add to Compare'}"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                  isCompared
+                    ? 'bg-violet-500 text-white border-violet-400 shadow-sm shadow-violet-500/30'
+                    : 'bg-white/5 text-slate-400 border-white/10 hover:text-white hover:bg-white/10'
+                }"
+              >
+                <i data-lucide="${isCompared ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">${isCompared ? 'Selected' : 'Compare'}</span>
+              </button>
+            </div>
+
+            <!-- Title & Price Row -->
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-400">${product.brand}</div>
+                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition leading-snug">
+                  ${product.name}
+                </h3>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-lg sm:text-xl font-extrabold font-mono text-white">$${product.price.toLocaleString()}</div>
+                <div class="text-[11px] text-slate-400 font-mono">MSRP</div>
+              </div>
+            </div>
+
+            <!-- Headline Spec Pill -->
+            <p class="text-xs font-mono text-cyan-300/90 bg-cyan-950/30 border border-cyan-500/15 rounded-lg px-3 py-1.5 mb-4">
+              ${product.headlineSpec}
+            </p>
+
+            <!-- Compact Spec Matrix -->
+            <div class="grid grid-cols-1 ${isRankOne && allowSpan ? 'sm:grid-cols-2' : ''} gap-2 mb-4">
+              ${specEntries.map(([k, v]) => `
+                <div class="bg-obsidian/65 border border-white/5 rounded-xl px-3 py-2">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">${k}</div>
+                  <div class="text-xs text-slate-200 font-medium truncate" title="${v}">${v}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Footer: Price-to-Performance Meter -->
+          <div class="pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-400 font-medium flex items-center gap-1.5">
+                <i data-lucide="gauge" class="w-3.5 h-3.5 text-cyan-400"></i>
+                Price-to-Performance Score
+              </span>
+              <span class="font-mono font-bold ${product.p2pScore >= 9.5 ? 'text-amber-300' : 'text-cyan-300'}">
+                ${product.p2pScore.toFixed(1)} / 10
+              </span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-obsidian overflow-hidden border border-white/5">
+              <div
+                class="h-full rounded-full ${
+                  product.p2pScore >= 9.5
+                    ? 'bg-gradient-to-r from-amber-500 to-yellow-400'
+                    : 'bg-gradient-to-r from-cyan-500 to-violet-500'
+                }"
+                style="width: ${scorePercent}%"
+              ></div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Main Render Function
+    function renderProducts() {
+      const container = document.getElementById('products-container');
+      const emptyState = document.getElementById('empty-state');
+      const counter = document.getElementById('results-counter');
+      const filtered = getFilteredProducts();
+
+      counter.textContent = `Showing ${filtered.length} high-end ${filtered.length === 1 ? 'device' : 'devices'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (state.viewMode === 'tapestry') {
+        // Unified Bento Tapestry Mosaic Grid
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 grid-flow-dense">
+            ${filtered.map(p => createProductCardHTML(p, true)).join('')}
+          </div>
+        `;
+      } else {
+        // Grouped by Category View
+        const catNames = ['Mice', 'Keyboards', 'Monitors', 'Smartphones', 'Tablets', 'Laptops'];
+        const sections = catNames
+          .map(cat => {
+            const items = filtered.filter(p => p.category === cat);
+            if (items.length === 0) return '';
+            const theme = getCategoryTheme(cat);
+            return `
+              <section class="space-y-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="p-2 rounded-xl border ${theme.pill}">
+                      <i data-lucide="${theme.icon}" class="w-4 h-4"></i>
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-bold text-white">Top ${items.length} High-End ${cat}</h3>
+                  </div>
+                  <span class="text-xs font-mono text-slate-400">Ranked #1 → #${items.length} by P2P</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  ${items.map(p => createProductCardHTML(p, true)).join('')}
+                </div>
+              </section>
+            `;
+          })
+          .join('');
+        container.innerHTML = sections;
+      }
+
+      lucide.createIcons();
+    }
+
+    // Filter & View Handlers
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategoryFilters();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      renderProducts();
+    }
+
+    function handleSort(val) {
+      state.sortBy = val;
+      renderProducts();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const tapBtn = document.getElementById('view-tapestry-btn');
+      const grpBtn = document.getElementById('view-grouped-btn');
+
+      if (mode === 'tapestry') {
+        tapBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium bg-cyan-500/20 text-cyan-300 transition';
+        grpBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+      } else {
+        grpBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium bg-cyan-500/20 text-cyan-300 transition';
+        tapBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+      }
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'All';
+      state.searchQuery = '';
+      state.sortBy = 'rank';
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'rank';
+      renderCategoryFilters();
+      renderProducts();
+    }
+
+    // Detail Modal Logic
+    function openDetailModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const catTheme = getCategoryTheme(product.category);
+      const isCompared = state.compareIds.includes(product.id);
+      const modal = document.getElementById('detail-modal');
+      const content = document.getElementById('detail-modal-content');
+
+      content.innerHTML = `
+        <div class="flex items-center gap-2.5 flex-wrap mb-3 pr-8">
+          ${getRankBadge(product.rank)}
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border ${catTheme.pill}">
+            <i data-lucide="${catTheme.icon}" class="w-3.5 h-3.5"></i>
+            ${product.category}
+          </span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">
+            ${product.badge}
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-5 mb-5">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">${product.brand}</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">${product.name}</h2>
+            <p class="text-xs sm:text-sm font-mono text-cyan-300 mt-1.5">${product.headlineSpec}</p>
+          </div>
+          <div class="sm:text-right shrink-0">
+            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-white">$${product.price.toLocaleString()}</div>
+            <div class="text-xs font-mono font-semibold text-amber-300">P2P Rating: ${product.p2pScore.toFixed(1)} / 10</div>
+          </div>
+        </div>
+
+        <!-- Value Verdict -->
+        <div class="bg-gradient-to-r from-cyan-500/10 to-violet-500/10 border border-cyan-500/25 rounded-xl p-4 mb-5">
+          <div class="text-xs font-mono uppercase tracking-wider text-cyan-300 font-bold mb-1 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Price-to-Performance Verdict
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed">${product.verdict}</p>
+        </div>
+
+        <!-- Full Technical Specifications -->
+        <div class="mb-5">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-2.5">Full Flagship Specifications</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${Object.entries(product.specs).map(([key, val]) => `
+              <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3">
+                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">${key}</div>
+                <div class="text-xs sm:text-sm text-slate-100 font-medium mt-0.5">${val}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Pros & Cons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="bg-emerald-950/20 border border-emerald-500/20 rounded-xl p-4">
+            <h5 class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold mb-2 flex items-center gap-1.5">
+              <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> Why It Ranks #${product.rank}
+            </h5>
+            <ul class="space-y-1.5 text-xs text-slate-200">
+              ${product.pros.map(pro => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">+</span><span>${pro}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-rose-950/20 border border-rose-500/20 rounded-xl p-4">
+            <h5 class="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold mb-2 flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Trade-Offs
+            </h5>
+            <ul class="space-y-1.5 text-xs text-slate-200">
+              ${product.cons.map(con => `<li class="flex items-start gap-2"><span class="text-rose-400 font-bold">−</span><span>${con}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Modal Footer Buttons -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+          <button
+            onclick="toggleCompare(event, '${product.id}'); openDetailModal('${product.id}');"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition ${
+              isCompared
+                ? 'bg-violet-500 text-white border-violet-400'
+                : 'bg-violet-500/15 text-violet-300 border-violet-500/30 hover:bg-violet-500/25'
+            }"
+          >
+            <i data-lucide="${isCompared ? 'check' : 'columns-3'}" class="w-4 h-4"></i>
+            <span>${isCompared ? 'Added to Compare' : 'Add to Compare'}</span>
+          </button>
+          <button onclick="closeDetailModal()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-white transition">
+            Close
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDetailModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Compare Mode Logic
+    function toggleCompare(event, productId) {
+      event.stopPropagation();
+      const idx = state.compareIds.indexOf(productId);
+      const product = PRODUCTS.find(p => p.id === productId);
+
+      if (idx > -1) {
+        state.compareIds.splice(idx, 1);
+        showToast(`Removed ${product.name} from comparison`);
+      } else {
+        if (state.compareIds.length >= 3) {
+          showToast('Maximum 3 devices can be compared side-by-side');
+          return;
+        }
+        state.compareIds.push(productId);
+        showToast(`Added ${product.name} (${state.compareIds.length}/3)`);
+      }
+
+      document.getElementById('compare-count-badge').textContent = state.compareIds.length;
+      renderProducts();
+    }
+
+    function clearCompare() {
+      state.compareIds = [];
+      document.getElementById('compare-count-badge').textContent = '0';
+      renderProducts();
+      openCompareModal();
+    }
+
+    function openCompareModal() {
+      const modal = document.getElementById('compare-modal');
+      const content = document.getElementById('compare-modal-content');
+      const selected = state.compareIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+
+      if (selected.length === 0) {
+        content.innerHTML = `
+          <div class="text-center py-12">
+            <i data-lucide="columns-3" class="w-12 h-12 text-slate-500 mx-auto mb-3"></i>
+            <h4 class="text-lg font-bold text-white mb-1">No devices selected for comparison</h4>
+            <p class="text-sm text-slate-400 max-w-md mx-auto mb-5">
+              Click the <span class="text-violet-300 font-semibold">+ Compare</span> button on up to 3 product cards to evaluate their specs, MSRP, and Price-to-Performance side-by-side.
+            </p>
+            <button onclick="closeCompareModal()" class="px-4 py-2 rounded-xl bg-violet-500/20 text-violet-300 border border-violet-500/30 text-sm font-medium hover:bg-violet-500/30 transition">
+              Browse Devices
+            </button>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-${selected.length} gap-5">
+            ${selected.map(p => {
+              const catTheme = getCategoryTheme(p.category);
+              return `
+                <div class="bg-obsidian/90 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      ${getRankBadge(p.rank)}
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${catTheme.pill}">${p.category}</span>
+                    </div>
+                    <div class="text-xs font-mono text-slate-400">${p.brand}</div>
+                    <h4 class="text-lg font-bold text-white mb-2">${p.name}</h4>
+
+                    <div class="flex items-baseline justify-between bg-white/5 rounded-xl px-3.5 py-2.5 mb-4">
+                      <div>
+                        <div class="text-[10px] uppercase text-slate-400">Price</div>
+                        <div class="text-xl font-extrabold font-mono text-white">$${p.price.toLocaleString()}</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="text-[10px] uppercase text-slate-400">P2P Score</div>
+                        <div class="text-xl font-extrabold font-mono text-amber-300">${p.p2pScore.toFixed(1)}/10</div>
+                      </div>
+                    </div>
+
+                    <div class="space-y-2.5 mb-4">
+                      ${Object.entries(p.specs).map(([k, v]) => `
+                        <div class="border-b border-white/5 pb-2">
+                          <div class="text-[10px] uppercase tracking-wider text-slate-500">${k}</div>
+                          <div class="text-xs text-slate-200 font-medium">${v}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+
+                    <div class="bg-cyan-500/10 border border-cyan-500/20 rounded-xl p-3 text-xs text-slate-300">
+                      <span class="text-cyan-300 font-bold">Verdict:</span> ${p.verdict}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeCompareModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('compare-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Export Standalone index.html for GitHub -> Vercel Deployment
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded standalone index.html — ready for GitHub & Vercel!');
+      } catch (err) {
+        showToast('Unable to trigger download in this preview frame.');
+      }
+    }
+
+    // Copy Vercel Deployment Instructions
+    function copyDeployGuide() {
+      const steps = `1. Create a new GitHub repository and upload index.html to the root folder.\n2. Go to vercel.com/new and import your GitHub repository.\n3. Keep Framework Preset as "Other" and Build Command empty.\n4. Click Deploy — live in ~15 seconds!`;
+      const textarea = document.createElement('textarea');
+      textarea.value = steps;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Copied GitHub → Vercel deployment instructions to clipboard!');
+    }
+
+    // Keyboard Escape Support for Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeCompareModal();
+      }
+    });
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryFilters();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
